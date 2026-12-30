@@ -28,6 +28,9 @@ jobs:
           npx cap init "Kota Kita War" com.kotakita.war --web-dir www
           npx cap add android
           npx cap sync android
+          # kunci layar ke landscape
+          sed -i 's/android:name=".MainActivity"/& android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'screenOrientation="sensorLandscape"' android/app/src/main/AndroidManifest.xml
 
       - name: Build APK
         run: |
